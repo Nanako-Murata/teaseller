@@ -7,6 +7,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import MyPage from "./pages/MyPage";
 import ProductDetail from "./pages/ProductDetail";
+import Cart from "./pages/Cart";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -29,6 +30,8 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/mypage" element={<MyPage />} />
          <Route path="/products/:id" element={<ProductDetail />} />  {/* ←これが必要 */}
+         <Route path="/cart" element={<Cart />} />
+
       </Routes>
     </Router>
   );

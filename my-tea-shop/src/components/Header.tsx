@@ -20,6 +20,8 @@ export default function Header({ isLoggedIn, setIsLoggedIn }: HeaderProps) {
       <Link to="/" style={styles.logo}>
         🍃 Tea Seller
       </Link>
+      <Link to="/cart">🛒 カートを見る</Link>
+
 
 
       <nav style={styles.nav}>
