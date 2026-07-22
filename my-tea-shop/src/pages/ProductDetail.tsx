@@ -40,7 +40,7 @@ export default function ProductDetail() {
   );
 }
 
-const styles = {
+const styles: Record<string, React.CSSProperties> = {
   message: {
     marginTop: "15px",
     padding: "10px 15px",
@@ -49,6 +49,6 @@ const styles = {
     borderRadius: "10px",
     fontWeight: "bold",
     textAlign: "center",
-    boxShadow: "0 2px 6px rgba(255, 182, 193, 0.4)" as const,
+    boxShadow: "0 2px 6px rgba(255, 182, 193, 0.4)",
   },
 };
