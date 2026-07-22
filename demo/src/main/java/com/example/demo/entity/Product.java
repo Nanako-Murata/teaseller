@@ -8,6 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -16,10 +17,10 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-
+@Table(name = "products")
 public class Product {
     @Id
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     Integer id;
 
     @NotBlank
@@ -41,22 +42,21 @@ public class Product {
     Integer stock;
 
     @NotNull
-    @Column(name="image_url")
+    @Column(name = "image_url")
     String imageUrl;
 
     @NotNull
-    @Column(name="is_deleted")
+    @Column(name = "is_deleted")
     boolean isDeleted;
 
     @NotNull
-    @Column(name="created_at")
+    @Column(name = "created_at")
     LocalDateTime createdAt;
 
     @PrePersist
-    public void onCreate(){
+    public void onCreate() {
         this.createdAt = LocalDateTime.now();
 
     }
-
 
 }

@@ -1,52 +1,65 @@
 import { useState } from "react";
-import { loginCustomer } from "../api/customer";
-import { useAuthStore } from "../store/authStore";
 import { useNavigate } from "react-router-dom";
 
-export default function Login() {
+export type LoginProps = {
+  setIsLoggedIn: React.Dispatch<React.SetStateAction<boolean>>;
+};
+
+export default function Login({ setIsLoggedIn }: LoginProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const setToken = useAuthStore((s) => s.setToken);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
+  const handleLogin = async () => {
     try {
-      const data = await loginCustomer(email, password);
-      setToken(data.token);     // ← Zustand に保存
-      navigate("/mypage");      // ← ログイン後に遷移
+      const response = await fetch("http://localhost:8080/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      if (response.ok) {
+        const token = await response.text();
+        localStorage.setItem("jwt", token);
+
+        setIsLoggedIn(true); // ★ ログイン状態を更新
+        navigate("/mypage");
+      } else {
+        setError("メールアドレスまたはパスワードが違います");
+      }
     } catch (err) {
-      console.error(err);
-      alert("ログインに失敗しました");
+      setError("通信エラーが発生しました");
     }
   };
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div style={{ maxWidth: "400px", margin: "0 auto" }}>
       <h2>ログイン</h2>
 
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label>メール：</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </div>
+      <div>
+        <label>メールアドレス</label>
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="example@example.com"
+        />
+      </div>
 
-        <div>
-          <label>パスワード：</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </div>
+      <div>
+        <label>パスワード</label>
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="password"
+        />
+      </div>
 
-        <button type="submit">ログイン</button>
-      </form>
+      <button onClick={handleLogin}>ログイン</button>
+
+      {error && <p style={{ color: "red" }}>{error}</p>}
     </div>
   );
 }
