@@ -6,14 +6,25 @@ CREATE TABLE if not exists customers (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE if not exists products (
+CREATE TABLE IF NOT EXISTS products (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
     name VARCHAR(255) NOT NULL,
-    description TEXT,
+    origin VARCHAR(255) NOT NULL,
+    category VARCHAR(255) NOT NULL,
+
+    description TEXT NOT NULL,
+
     price INT NOT NULL,
     stock INT NOT NULL,
+
+    image_url VARCHAR(500) NOT NULL,
+
+    is_deleted BOOLEAN NOT NULL DEFAULT FALSE,
+
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
 
 CREATE TABLE if not exists orders (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,

@@ -12,54 +12,108 @@ export default function Login({ setIsLoggedIn }: LoginProps) {
   const navigate = useNavigate();
 
   const handleLogin = async () => {
+    setError("");
+
     try {
-      const response = await fetch("http://localhost:8080/api/login", {
+      const response = await fetch("http://localhost:8080/api/customer/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: email.trim(), password: password.trim() }),
       });
 
-      if (response.ok) {
-        const token = await response.text();
-        localStorage.setItem("jwt", token);
-
-        setIsLoggedIn(true); // ★ ログイン状態を更新
-        navigate("/mypage");
-      } else {
+      if (!response.ok) {
         setError("メールアドレスまたはパスワードが違います");
+        return;
       }
-    } catch (err) {
+
+      const token = await response.text();
+      localStorage.setItem("jwt", token);
+
+      setIsLoggedIn(true);
+      navigate("/mypage");
+    } catch {
       setError("通信エラーが発生しました");
     }
   };
 
   return (
-    <div style={{ maxWidth: "400px", margin: "0 auto" }}>
-      <h2>ログイン</h2>
+    <div style={styles.container}>
+      <div style={styles.card}>
+        <h2 style={styles.title}>ログイン</h2>
 
-      <div>
-        <label>メールアドレス</label>
+        <label style={styles.label}>メールアドレス</label>
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          style={styles.input}
           placeholder="example@example.com"
         />
-      </div>
 
-      <div>
-        <label>パスワード</label>
+        <label style={styles.label}>パスワード</label>
         <input
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          style={styles.input}
           placeholder="password"
         />
+
+        <button style={styles.button} onClick={handleLogin}>
+          ログイン
+        </button>
+
+        {error && <p style={styles.error}>{error}</p>}
       </div>
-
-      <button onClick={handleLogin}>ログイン</button>
-
-      {error && <p style={{ color: "red" }}>{error}</p>}
     </div>
   );
 }
+
+const styles: { [key: string]: React.CSSProperties } = {
+  container: {
+    display: "flex",
+    justifyContent: "center",
+    marginTop: "80px",
+  },
+  card: {
+    width: "350px",
+    padding: "30px",
+    borderRadius: "12px",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+    backgroundColor: "#fff",
+  },
+  title: {
+    textAlign: "center",
+    marginBottom: "20px",
+  },
+  label: {
+    fontSize: "14px",
+    marginTop: "10px",
+    marginBottom: "5px",
+    display: "block",
+  },
+  input: {
+    width: "100%",
+    padding: "10px",
+    borderRadius: "6px",
+    border: "1px solid #ccc",
+    marginBottom: "10px",
+    fontSize: "14px",
+  },
+  button: {
+    width: "100%",
+    padding: "12px",
+    backgroundColor: "#4CAF50",
+    color: "white",
+    border: "none",
+    borderRadius: "6px",
+    fontSize: "16px",
+    cursor: "pointer",
+    marginTop: "10px",
+  },
+  error: {
+    color: "red",
+    marginTop: "10px",
+    textAlign: "center",
+  },
+};
